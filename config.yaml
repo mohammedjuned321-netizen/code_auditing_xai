@@ -1,0 +1,55 @@
+# Configuration for Code Auditing XAI System
+
+# Model settings
+models:
+  primary_model: "microsoft/codebert-base"
+  ensemble_models:
+    - "codebert"
+    - "static"
+    - "patterns"
+  
+# Detection settings
+detection:
+  confidence_threshold: 0.7
+  false_positive_threshold: 0.8
+  voting_strategy: "confidence"
+  enable_ml: true
+  enable_static: true
+  enable_patterns: true
+
+# Explainability settings
+explainability:
+  technique: "ast-attribution"
+  default_level: "detailed"  # simple, detailed, expert
+  show_ast: true
+  show_control_flow: false
+  suggest_fixes: true
+
+# Performance settings
+performance:
+  device: "auto"  # auto, cpu, cuda
+  batch_size: 16
+  enable_caching: true
+  parallel_processing: true
+  max_code_length: 10000
+
+# Supported languages
+languages:
+  supported:
+    - python
+    - javascript
+    - java
+    - c
+    - cpp
+
+# Logging
+logging:
+  level: "INFO"
+  file: "logs/audit.log"
+  console: true
+
+# Output
+output:
+  default_format: "json"  # json, html, pdf
+  include_explanations: true
+  include_fixes: true

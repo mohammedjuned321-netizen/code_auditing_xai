@@ -1,0 +1,15 @@
+import os
+import sqlite3
+
+# Command Injection vulnerability
+user_cmd = input("Enter command: ")
+os.system(user_cmd)
+
+# SQL Injection vulnerability  
+username = input("Username: ")
+query = "SELECT * FROM users WHERE name = '" + username + "'"
+cursor.execute(query)
+
+# Code execution vulnerability
+user_code = input("Enter code: ")
+exec(user_code)
